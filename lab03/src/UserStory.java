@@ -18,7 +18,7 @@ public class UserStory extends Ticket {
     public void complete() {
         for (UserStory dep : dependencies) {
             if (dep != null && !dep.isCompleted()) {
-                return;
+                return; // не можна завершити, якщо залежність ще не завершена
             }
         }
         super.complete();

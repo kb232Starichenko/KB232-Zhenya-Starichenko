@@ -16,14 +16,18 @@ public class Sprint {
         int bugId = readInt(sc, "  id Bug: ");
         String bugName = readLine(sc, "  name Bug: ");
         int bugEst = readInt(sc, "  estimate Bug: ");
-        Bug bug = new Bug(bugId, bugName, bugEst);
 
-        System.out.println("\n--- Стан до завершення ---");
+        // Завершуємо UserStory, щоб можна було створити Bug через createBug
+        us.complete();
+        Bug bug = Bug.createBug(bugId, bugName, bugEst, us);
+
+        System.out.println("\n--- Стан до complete() Bug ---");
         printTicket(us);
         printTicket(bug);
 
-        us.complete();
-        bug.complete();
+        if (bug != null) {
+            bug.complete();
+        }
 
         System.out.println("\n--- Стан після complete() ---");
         printTicket(us);
@@ -37,6 +41,10 @@ public class Sprint {
     }
 
     private static void printTicket(Ticket t) {
+        if (t == null) {
+            System.out.println("null");
+            return;
+        }
         System.out.println("Ticket #" + t.getId()
             + " | " + t.getName()
             + " | estimate=" + t.getEstimate()
