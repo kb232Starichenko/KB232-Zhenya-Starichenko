@@ -1,0 +1,6 @@
+import csv
+with open("lab2_out.csv", "w", newline='') as csv file:
+    field names = ["Name", "Age"]
+    writer = csv.DictWriter(csv file, field names=field names)
+    writer.write header()
+    writer.write row({'Name':'Age': '37'})
