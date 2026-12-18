@@ -8,24 +8,13 @@ public abstract class Ticket {
         this.id = id;
         this.name = name;
         this.estimate = estimate;
-        this.completed = false; // щойно створений ticket — незавершений
+        this.completed = false;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getEstimate() {
-        return estimate;
-    }
-
-    public boolean isCompleted() {
-        return completed;
-    }
+    public int getId() { return id; }
+    public String getName() { return name; }
+    public int getEstimate() { return estimate; }
+    public boolean isCompleted() { return completed; }
 
     public void complete() {
         this.completed = true;
